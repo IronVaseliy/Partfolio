@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#121A15"
+    >
+
+    <meta
+        name="description"
+        content="A collection of websites and digital experiences I've created."
+    >
+
+    <title>My Projects — Personal Portfolio</title>
+    
+    
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js" defer></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         BACKGROUND
+    =========================================== -->
+
+    <div class="background-light" aria-hidden="true"></div>
+
+    <div class="background-noise" aria-hidden="true"></div>
+
+
+
+    <!-- ==========================================
+         MAIN PAGE
+    =========================================== -->
+
+    <main class="container" id="portfolio">
+
+
+        <!-- HERO SECTION -->
+
+        <header class="hero">
+
+
+            <!-- Decorative symbol -->
+
+            <div class="hero-symbol intro-animation">
+
+                <svg
+                    width="46"
+                    height="46"
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M24 1C24 16 31 24 47 24C31 24 24 32 24 47C24 32 17 24 1 24C17 24 24 16 24 1Z"
+                        stroke="currentColor"
+                        stroke-width="1"
+                    />
+
+                    <path
+                        d="M24 11C24 20 28 24 37 24C28 24 24 28 24 37C24 28 20 24 11 24C20 24 24 20 24 11Z"
+                        fill="currentColor"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <!-- Small heading -->
+
+            <div class="eyebrow intro-animation">
+
+                <span class="eyebrow-line"></span>
+
+                <span id="portfolioLabel">
+                    WEB DESIGN PORTFOLIO
+                </span>
+
+                <span class="eyebrow-line"></span>
+
+            </div>
+
+
+            <!-- Main title -->
+
+            <h1 class="hero-title intro-animation" id="portfolioTitle">
+
+                My <em>Projects</em>
+
+            </h1>
+
+
+            <!-- Description -->
+
+            <p
+                class="hero-description intro-animation"
+                id="portfolioDescription"
+            >
+
+                A collection of websites and digital experiences
+                I've created.
+
+            </p>
+
+
+        </header>
+
+
+
+        <!-- ==========================================
+             DECORATIVE DIVIDER
+        =========================================== -->
+
+        <div
+            class="decorative-divider intro-animation"
+            aria-hidden="true"
+        >
+
+            <span></span>
+
+            <div class="divider-diamond"></div>
+
+            <span></span>
+
+        </div>
+
+
+
+        <!-- ==========================================
+             PROJECTS
+        =========================================== -->
+
+        <section
+            class="projects-grid"
+            id="projectsGrid"
+            aria-label="My projects"
+        >
+
+            <!--
+                Карточки проектов создаются
+                автоматически через JavaScript.
+            -->
+
+        </section>
+
+
+        <noscript>
+
+            <p class="noscript-message">
+                Please enable JavaScript to view the projects.
+            </p>
+
+        </noscript>
+
+
+
+        <!-- ==========================================
+             FOOTER
+        =========================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <span class="footer-icon"></span>
+
+                <span class="footer-title" id="footerTitle">
+
+                    Personal Portfolio
+
+                </span>
+
+            </div>
+
+
+            <div class="footer-center">
+
+                <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 26 26"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M13 1C13 9 17 13 25 13C17 13 13 17 13 25C13 17 9 13 1 13C9 13 13 9 13 1Z"
+                        stroke="currentColor"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <div class="footer-right">
+
+                © <span id="year"></span>
+
+                <span>All rights reserved.</span>
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         PROJECT VIEWER
+    =========================================== -->
+
+    <dialog
+        class="project-viewer"
+        id="projectViewer"
+        aria-labelledby="viewerTitle"
+    >
+
+
+        <!-- VIEWER HEADER -->
+
+        <header class="viewer-header">
+
+
+            <!-- Back button -->
+
+            <button
+                class="viewer-button back-button"
+                id="backButton"
+                type="button"
+            >
+
+                <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M20 12H4M11 5L4 12L11 19"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+                <span>Back to Portfolio</span>
+
+            </button>
+
+
+            <!-- Project title -->
+
+            <h2 class="viewer-title" id="viewerTitle">
+
+                Project
+
+            </h2>
+
+
+            <!-- Open original website -->
+
+            <a
+                class="viewer-button external-button"
+                id="externalButton"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+            >
+
+                <span>Open in New Tab</span>
+
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M7 17L17 7M7 7H17V17"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </a>
+
+
+        </header>
+
+
+
+        <!-- WEBSITE CONTENT -->
+
+        <div class="viewer-content">
+
+
+            <!-- Loading animation -->
+
+            <div class="viewer-loader" id="viewerLoader" hidden>
+
+                <div class="loader-circle"></div>
+
+                <p>Loading website...</p>
+
+            </div>
+
+
+            <!-- Website iframe -->
+
+            <iframe
+                id="projectFrame"
+                class="project-frame"
+                title="Website preview"
+                allowfullscreen
+                hidden
+            ></iframe>
+
+
+
+            <!-- Coming Soon -->
+
+            <div class="coming-soon" id="comingSoon" hidden>
+
+
+                <div class="coming-soon-icon">
+
+                    <svg
+                        width="100"
+                        height="120"
+                        viewBox="0 0 100 120"
+                        fill="none"
+                        aria-hidden="true"
+                    >
+
+                        <path
+                            d="M15 105V45C15 25 30 10 50 10C70 10 85 25 85 45V105Z"
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                        />
+
+                        <path
+                            d="M23 105V45C23 30 35 18 50 18C65 18 77 30 77 45V105"
+                            stroke="currentColor"
+                            stroke-opacity=".5"
+                        />
+
+                        <circle
+                            cx="50"
+                            cy="55"
+                            r="14"
+                            fill="currentColor"
+                        />
+
+                        <path
+                            d="M23 90L42 73L55 85L65 75L77 87"
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <p class="coming-label" id="comingLabel">Project</p>
+
+                <h2 id="comingTitle">Coming Soon</h2>
+
+                <p class="coming-description" id="comingDescription">
+                    This website is currently in development.
+                </p>
+
+                <button class="coming-button" id="comingBackButton" type="button">
+                    Back to Portfolio
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Резервная ссылка, если сайт не загрузился в iframe -->
+        <p class="viewer-help" id="viewerHelp" hidden>
+            Website not loading?
+            <a id="fallbackLink" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>
+        </p>
+
+    </dialog>
+
+</body>
+</html>

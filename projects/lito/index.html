@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#929E78">
+  <title>Літо цілий рік — натуральні смаколики</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement" id="announcement">
+  <span data-i18n="announce">☀️ Трошки літа в кожному шматочку</span>
+  <button id="announcementClose">×</button>
+</div>
+
+<header class="header">
+  <a class="brand" href="#home">
+    <img src="Літо цілий рік Logo-01.jpg" class="logo" alt="">
+    <span><b data-i18n="brandName">Літо цілий рік</b><small data-i18n="tagline">смакуй природне</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <nav id="nav">
+    <a href="#home" data-i18n="navHome">Головна</a>
+    <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+    <a href="#about" data-i18n="navAbout">Про нас</a>
+    <a href="#delivery" data-i18n="navDelivery">Доставка</a>
+    <a href="#contacts" data-i18n="navContacts">Контакти</a>
+
+    <div class="lang lang-nav" role="group" aria-label="Мова / Language">
+      <button type="button" data-lang="uk" class="active" aria-pressed="true">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+
+  <div class="actions">
+    <button id="searchToggle" data-i18n="search">⌕ Пошук</button>
+    <button id="cartOpen"><span data-i18n="cart">Кошик</span> <b class="count" id="cartCount">0</b></button>
+
+    <div class="lang" role="group" aria-label="Мова / Language">
+      <button type="button" data-lang="uk" class="active" aria-pressed="true">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="searchbar" id="searchBar" hidden>
+  <input id="searchInput" placeholder="Знайти смаколик..." data-i18n-placeholder="searchPlaceholder">
+  <button id="searchClear" data-i18n="searchClear">Очистити</button>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy reveal">
+      <p class="eyebrow" data-i18n="heroEyebrow">Трошки літа в кожному шматочку</p>
+      <h1 data-i18n-html="heroTitle">Смак природи,<br><em>який поруч цілий рік</em></h1>
+      <p class="intro" data-i18n="heroIntro">
+        Пастила, фріпси, джерки та подарункові набори —
+        смачні моменти для себе й тих, кого любиш.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#catalog" data-i18n="heroBtnCatalog">Обрати смаколики ↗</a>
+        <a class="btn ghost" href="#about" data-i18n="heroBtnAbout">Познайомитися</a>
+      </div>
+      <p class="note" data-i18n="heroNote">✿ З любов’ю до простого · смак, який дарує настрій</p>
+    </div>
+
+    <div class="hero-art reveal">
+      <div class="sun"></div>
+      <div class="snack-card">
+        <div class="fruit">🍎 🍓 🍊</div>
+        <div class="strips"><i></i><i></i><i></i></div>
+        <p data-i18n-html="cardText">Твій маленький<br><b>смак літа</b></p>
+      </div>
+      <span class="tag tag1" data-i18n="tag1">100% настрою</span>
+      <span class="tag tag2" data-i18n="tag2">Подаруй смак ✨</span>
+      <span class="float f1" aria-hidden="true">🍓</span>
+      <span class="float f2" aria-hidden="true">🍊</span>
+      <span class="float f3" aria-hidden="true">🌿</span>
+    </div>
+  </section>
+
+  <section class="benefits wrap reveal">
+    <article><span>🍏</span><div><b data-i18n="ben1Title">Яскраві смаки</b><small data-i18n="ben1Text">Для маленьких перерв</small></div></article>
+    <article><span>🎁</span><div><b data-i18n="ben2Title">Подарунки з душею</b><small data-i18n="ben2Text">Набори й букети з пастили</small></div></article>
+    <article><span>🌿</span><div><b data-i18n="ben3Title">Ближче до природи</b><small data-i18n="ben3Text">Обирай смаколики з турботою</small></div></article>
+  </section>
+
+  <section class="catalog wrap" id="catalog">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow" data-i18n="catEyebrow">Знайди свій смак</p>
+        <h2 data-i18n-html="catTitle">Смаколики <em>для настрою</em></h2>
+      </div>
+      <p data-i18n="catText">Для затишного вечора, перекусу чи подарунка особливій людині.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="categoryFilters">
+        <button class="chip active" data-category="all" data-i18n="filterAll">Усе</button>
+        <button class="chip" data-category="pastila" data-i18n="filterPastila">Пастила</button>
+        <button class="chip" data-category="fripsy" data-i18n="filterFripsy">Фріпси</button>
+        <button class="chip" data-category="jerky" data-i18n="filterJerky">Джерки</button>
+        <button class="chip" data-category="gifts" data-i18n="filterGifts">Подарункові набори</button>
+        <button class="chip" data-category="bouquets" data-i18n="filterBouquets">Букети з пастили</button>
+      </div>
+
+      <label class="sort">
+        <span data-i18n="sortLabel">Сортувати</span>
+        <select id="sortProducts">
+          <option value="featured" data-i18n="sortFeatured">Рекомендовані</option>
+          <option value="price-asc" data-i18n="sortPriceAsc">Дешевші спочатку</option>
+          <option value="price-desc" data-i18n="sortPriceDesc">Дорожчі спочатку</option>
+          <option value="name" data-i18n="sortName">За назвою</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="products" id="productGrid"></div>
+
+    <div class="empty" id="emptyProducts" hidden>
+      <span>🌱</span>
+      <h3 data-i18n="emptyTitle">Нічого не знайшли</h3>
+      <p data-i18n="emptyText">Спробуй іншу категорію або пошук.</p>
+      <button class="btn primary" id="resetFilters" data-i18n="emptyBtn">Показати всі товари</button>
+    </div>
+
+    <p class="fineprint" data-i18n="demoNote">Ціни й товари демонстраційні — заміни їх на актуальні.</p>
+  </section>
+
+  <section class="gift wrap reveal">
+    <span class="gift-icon">🎀</span>
+    <div>
+      <p class="eyebrow" data-i18n="giftEyebrow">Скажи «ти особливий»</p>
+      <h2 data-i18n-html="giftTitle">Подарунок, який <em>дарує усмішку</em></h2>
+      <p data-i18n="giftText">Знайди набір або букет із пастили для важливого моменту.</p>
+    </div>
+    <a href="#catalog" class="btn light" id="giftButton" data-i18n="giftBtn">Знайти подарунок ↗</a>
+  </section>
+
+  <section class="about wrap" id="about">
+    <div class="about-art reveal">
+      <div class="circle">
+        <span>☀️</span>
+        <b data-i18n-html="aboutCircle">Літо<br>в кожному<br>дні</b>
+        <small data-i18n="aboutCircleSmall">тепло · смак · турбота</small>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="aboutEyebrow">Трохи про нас</p>
+      <h2 data-i18n-html="aboutTitle">Маленькі радощі — <em>велике значення</em></h2>
+      <p data-i18n="aboutText1">«Літо цілий рік» — простір смачних ідей: від фруктової пастили та фріпсів до джерків, подарункових наборів і букетів із пастили.</p>
+      <p data-i18n="aboutText2">Обирай смаколики для себе або збирай подарунок для особливої людини.</p>
+      <a class="inline" href="#catalog" data-i18n="aboutLink">Перейти до каталогу →</a>
+    </div>
+  </section>
+
+  <section class="delivery" id="delivery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="delEyebrow">Без зайвих турбот</p>
+          <h2 data-i18n-html="delTitle">Як зробити <em>замовлення</em></h2>
+        </div>
+        <p data-i18n="delText">Кілька простих кроків — і улюблені смаколики у твоєму кошику.</p>
+      </div>
+
+      <div class="steps reveal">
+        <article><span>01</span><b data-i18n="step1Title">🛍️ Обери смаколики</b><p data-i18n="step1Text">Додай пастилу, фріпси, джерки чи подарунок.</p></article>
+        <article><span>02</span><b data-i18n="step2Title">📝 Заповни дані</b><p data-i18n="step2Text">Вкажи контакти й інформацію для доставки.</p></article>
+        <article><span>03</span><b data-i18n="step3Title">💌 Підтверди</b><p data-i18n="step3Text">Перевір замовлення перед підтвердженням.</p></article>
+      </div>
+      <p class="fineprint" data-i18n="delNote">Умови доставки й оплати потрібно узгодити з продавцем.</p>
+    </div>
+  </section>
+
+  <section class="contact wrap reveal" id="contacts">
+    <div>
+      <p class="eyebrow" data-i18n="contactEyebrow">Будьмо на зв’язку</p>
+      <h2 data-i18n="contactTitle">Є запитання чи ідея подарунка?</h2>
+      <a href="https://www.instagram.com/lito_tsilyi_rik?stkn=MXFqZmZjMXI3czIzMw%3D%3D&utm_source=qr">Instagram</a>
+    </div>
+    <a class="btn primary" href="https://www.instagram.com/lito_tsilyi_rik?stkn=MXFqZmZjMXI3czIzMw%3D%3D&utm_source=qr" id="contactButton" data-i18n="contactBtn">Написати нам ↗</a>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#home"><span class="logo">☀️</span><span><b data-i18n="brandName">Літо цілий рік</b><small data-i18n="tagline">смакуй природне</small></span></a>
+  <p data-i18n="footerText">Смачні моменти — у будь-яку пору року.</p>
+  <span>© <span id="year"></span> <span data-i18n="brandName">Літо цілий рік</span></span>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <div><p class="eyebrow" data-i18n="drawerEyebrow">Твій вибір</p><h2><span data-i18n="cart">Кошик</span> <small id="drawerCount">(0)</small></h2></div>
+    <button class="close" id="cartClose">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-empty" id="cartEmpty">
+    <span>🧺</span>
+    <h3 data-i18n="cartEmptyTitle">Кошик поки порожній</h3>
+    <p data-i18n="cartEmptyText">Обери щось смачненьке — воно чекатиме тут.</p>
+    <button class="btn primary" id="continueShopping" data-i18n="cartEmptyBtn">До каталогу</button>
+  </div>
+
+  <div class="cart-footer" id="cartFooter" hidden>
+    <div class="subtotal"><span data-i18n="total">Разом</span><b id="cartTotal">0 ₴</b></div>
+    <p data-i18n="deliveryNote">Доставка розраховується окремо.</p>
+    <button class="btn primary full" id="checkoutOpen" data-i18n="checkoutBtn">Перейти до оформлення →</button>
+    <button class="text-btn" id="clearCart" data-i18n="clearCart">Очистити кошик</button>
+  </div>
+</aside>
+
+<section class="modal" id="checkoutModal" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <div><p class="eyebrow" data-i18n="coEyebrow">Ще один крок</p><h2 data-i18n="coTitle">Оформлення замовлення</h2></div>
+    <button class="close" id="checkoutClose">×</button>
+  </div>
+
+  <form id="checkoutForm">
+    <label><span data-i18n="coName">Ім’я та прізвище</span>
+      <input name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder="Як до тебе звертатися?" data-i18n-placeholder="coNamePh">
+    </label>
+    <label><span data-i18n="coPhone">Номер телефону</span>
+      <input name="phone" type="tel" inputmode="tel" required minlength="7" maxlength="20" autocomplete="tel" placeholder="+380 ..." data-i18n-placeholder="coPhonePh">
+    </label>
+    <label><span data-i18n="coAddress">Місто й адреса / відділення</span>
+      <input name="address" required minlength="3" placeholder="Місто, номер відділення або адреса" data-i18n-placeholder="coAddressPh">
+    </label>
+    <label><span data-i18n="coComment">Коментар</span>
+      <textarea name="comment" rows="2" placeholder="Побажання до замовлення" data-i18n-placeholder="coCommentPh"></textarea>
+    </label>
+
+    <div class="subtotal"><span data-i18n="coSum">Сума товарів</span><b id="checkoutTotal">0 ₴</b></div>
+    <p class="fineprint" data-i18n="coNote">Демо-режим: форма перевіряє дані, але не надсилає їх продавцю. Для реальних замовлень потрібно підключити сервер або сервіс обробки форм.</p>
+    <button class="btn primary full" type="submit" data-i18n="coSubmit">Перевірити замовлення →</button>
+  </form>
+
+  <div id="checkoutSuccess" hidden>
+    <h3 data-i18n="thanks">🌼 Дякуємо!</h3>
+    <p id="successMessage"></p>
+    <p data-i18n="thanksNote">Замовлення не надіслано продавцю — це демонстрація.</p>
+    <button class="btn primary full" id="finishCheckout" data-i18n="backToShop">Повернутися до магазину</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

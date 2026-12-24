@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firn — Alpine Café in the Swiss Alps · Coffee above the clouds</title>
+  <meta name="description" content="Firn is a small designer café at 2,184 m in the Swiss Alps. Specialty coffee, fresh pastries, mountain breakfasts and panoramic windows. Demo project.">
+  <meta name="theme-color" content="#29352F">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Firn — Coffee above the clouds">
+  <meta property="og:description" content="A quiet place in the Swiss Alps, where every cup comes with a view.">
+  <meta property="og:image" content="assets/images/hero/hero-clouds.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Cormorant Garamond (display serif) + DM Sans (text).
+       Local fallbacks are defined in css/style.css, so the site also works offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+
+  <link rel="preload" as="image" href="assets/images/hero/hero-clouds.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Firn Alpine Café (demo)",
+    "description": "Demo café in the Swiss Alps. Not a real business.",
+    "servesCuisine": ["Coffee", "Pastries", "Breakfast"],
+    "priceRange": "CHF 4 – CHF 20",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via Alpina 12",
+      "addressLocality": "Pontresina",
+      "postalCode": "7504",
+      "addressRegion": "Graubünden",
+      "addressCountry": "CH"
+    }
+  }
+  </script>
+</head>
+
+<body class="is-loading">
+  <!-- ============ SVG ICON SPRITE ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11L5.5 8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.500 4h3.500l1.800 4.500-2.300 1.500a10.500 10.500 0 0 0 5 5l1.500-2.300L20 14.500V18a2 2 0 0 1-2 2A15 15 0 0 1 3.500 6 2 2 0 0 1 5.500 4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 7.500l8 5.500 8-5.500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-peak" viewBox="0 0 32 24"><path d="M1 22L12 4l5.500 9L21 8l10 14z" fill="currentColor"/><path d="M12 4l-3 5 3-1.200 2.200 2z" fill="#fff" opacity=".55"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark"><use href="#i-peak"/></svg>
+      <span class="preloader__word">Firn</span>
+      <span class="preloader__bar"><i></i></span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="#home" aria-label="Firn Alpine Café — home">
+        <svg class="logo__mark" viewBox="0 0 32 24" aria-hidden="true"><use href="#i-peak"/></svg>
+        <span class="logo__text"><span class="logo__word">Firn</span><span class="logo__sub">Alpine Café</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="main-nav__list">
+          <li><a class="nav-link" href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a class="nav-link" href="#menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a class="nav-link" href="#story" data-i18n="nav.story">Our Story</a></li>
+          <li><a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a class="nav-link" href="#reservation" data-i18n="nav.reservation">Reservation</a></li>
+          <li><a class="nav-link" href="#location" data-i18n="nav.location">Location</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-switch__btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+        <button type="button" class="icon-btn cart-toggle" id="cart-toggle" aria-label="Open cart" aria-controls="cart" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-toggle__count" id="cart-count" aria-live="polite">0</span>
+        </button>
+        <a class="btn btn--header" href="#reservation"><span data-i18n="cta.book">Book a table</span></a>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+    <div class="mobile-nav__panel">
+      <ul class="mobile-nav__list">
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#story" data-i18n="nav.story">Our Story</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#reservation" data-i18n="nav.reservation">Reservation</a></li>
+        <li><a href="#location" data-i18n="nav.location">Location</a></li>
+      </ul>
+      <div class="mobile-nav__foot">
+        <a class="btn btn--light" href="#reservation"><span data-i18n="cta.book">Book a table</span><svg class="btn__icon"><use href="#i-arrow"/></svg></a>
+        <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-switch__btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+        <p class="mobile-nav__meta">Via Alpina 12 · 7504 Pontresina<br>2,184 m above sea level</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__media" data-hero-media>
+        <img src="assets/images/hero/hero-clouds.jpg" alt="Snow-capped Swiss Alps rising above a sea of clouds at sunrise" fetchpriority="high" width="2400" height="1600">
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__content container" data-hero-content>
+        <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span><span data-i18n="hero.eyebrow">Alpine Café · Engadin · 2,184 m</span></p>
+        <h1 class="hero__title" id="hero-title" data-split data-i18n="hero.title">Coffee above <em>the clouds.</em></h1>
+        <p class="hero__lead" data-i18n="hero.lead">A quiet place in the Swiss Alps, where every cup comes with a view.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#menu"><span data-i18n="hero.cta1">Explore the Menu</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#story"><span data-i18n="hero.cta2">Discover Our Café</span></a>
+        </div>
+      </div>
+
+      <aside class="hero__card" aria-label="Today at the café (demo)">
+        <p class="hero__card-label">Today at the summit</p>
+        <p class="hero__card-temp">−4<span>°C</span></p>
+        <p class="hero__card-note">Fresh powder · clear skies<br>Open until 18:00</p>
+      </aside>
+
+      <div class="hero__badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="hero__badge-ring">
+          <defs><path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+          <text><textPath href="#badge-circle" startOffset="0">Small-batch roast • Alpine café • Est. 2016 •</textPath></text>
+        </svg>
+        <svg class="hero__badge-mark" viewBox="0 0 32 24"><use href="#i-peak"/></svg>
+      </div>
+
+      <a class="hero__scroll" href="#menu" aria-label="Scroll to the menu"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Slow-roasted coffee</span><i>✦</i><span>Butter croissants at sunrise</span><i>✦</i><span>Panoramic windows</span><i>✦</i><span>Alpine herbs &amp; honey</span><i>✦</i><span>Wood-fired warmth</span><i>✦</i>
+        <span>Slow-roasted coffee</span><i>✦</i><span>Butter croissants at sunrise</span><i>✦</i><span>Panoramic windows</span><i>✦</i><span>Alpine herbs &amp; honey</span><i>✦</i><span>Wood-fired warmth</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">(01)</span><span data-i18n="menu.eyebrow">The Menu</span></p>
+          <h2 class="display" id="menu-title" data-split data-i18n="menu.title">Baked at dawn, <em>brewed to the view.</em></h2>
+          <p class="section-head__lead" data-reveal data-i18n="menu.lead">Everything is made in our small kitchen from mountain dairy, local grains and carefully roasted beans. Choose a favourite and we’ll bring it to your window seat.</p>
+        </header>
+
+        <div class="catalog-controls" data-reveal>
+          <div class="category-tabs" id="category-tabs" role="group" aria-label="Menu categories"></div>
+          <div class="catalog-tools">
+            <label class="search-field">
+              <span class="visually-hidden" data-i18n="menu.searchLabel">Search the menu</span>
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="catalog-search" placeholder="Search the menu…" data-i18n="menu.searchPh" data-i18n-attr="placeholder" autocomplete="off">
+            </label>
+            <label class="select-field">
+              <span class="visually-hidden" data-i18n="menu.sortLabel">Sort by</span>
+              <select id="catalog-sort">
+                <option value="featured" data-i18n="sort.featured">Featured</option>
+                <option value="price-asc" data-i18n="sort.priceAsc">Price: low to high</option>
+                <option value="price-desc" data-i18n="sort.priceDesc">Price: high to low</option>
+                <option value="name-asc" data-i18n="sort.name">Name: A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="catalog-status" id="catalog-status" role="status" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid" aria-live="off"></div>
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <p class="catalog-empty__title">Nothing found on the menu.</p>
+          <p>Try a different word or clear the filters.</p>
+          <button type="button" class="btn btn--outline" id="catalog-reset"><span>Clear filters</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OUR STORY ============ -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="story__ghost" aria-hidden="true" data-parallax="0.12" data-parallax-axis="x">Firn</div>
+      <div class="container story__grid">
+        <div class="story__text">
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">(02)</span><span data-i18n="story.eyebrow">Our Story</span></p>
+          <h2 class="display" id="story-title" data-split data-i18n="story.title">A little escape <em>in the mountains.</em></h2>
+          <div class="story__copy" data-reveal-stagger>
+            <p data-reveal class="story__lead" data-i18n="story.p1">Firn began with a thermos, a wooden bench and a view we couldn’t stop looking at. Today it’s a small timber café at 2,184 metres, where the air is thin, the light is soft and nobody is in a hurry.</p>
+            <p data-reveal data-i18n="story.p2">We roast in small batches, bake before the first cable car arrives and pour every cup slowly. Our butter comes from the valley, our herbs from the slope behind the house — and the rest we simply borrow from the mountains: calm, clarity and a little bit of snow.</p>
+          </div>
+
+          <ul class="story__points" data-reveal-stagger>
+            <li data-reveal><span>01</span><div><h3>Among the peaks</h3><p>A chalet on a sunny shoulder of the Engadin, reachable by a short walk from the lift.</p></div></li>
+            <li data-reveal><span>02</span><div><h3>Honest coffee</h3><p>Single-origin beans, roasted slowly and pulled with patience.</p></div></li>
+            <li data-reveal><span>03</span><div><h3>Natural ingredients</h3><p>Alpine milk, wild herbs, rye &amp; spelt — nothing more than needed.</p></div></li>
+            <li data-reveal><span>04</span><div><h3>Warm &amp; quiet</h3><p>Larch wood, wool blankets and a fire that’s always lit.</p></div></li>
+          </ul>
+
+          <p class="story__sign" data-reveal>— Anna &amp; Luca, founders <small>(fictional, demo)</small></p>
+        </div>
+
+        <div class="story__visual">
+          <figure class="story__img story__img--main reveal-img" data-reveal-img>
+            <img src="assets/images/about/timber-cabin.jpg" alt="A timber cabin covered in snow beneath the Alpine peaks" loading="lazy" data-parallax="0.09" width="1600" height="1067">
+          </figure>
+          <figure class="story__img story__img--small reveal-img" data-reveal-img style="--reveal-delay:200ms">
+            <img src="assets/images/about/pour-over.jpg" alt="A barista pouring hot water over coffee in a pour-over filter" loading="lazy" data-parallax="0.12" width="1200" height="1800">
+          </figure>
+          <figure class="story__img story__img--tiny reveal-img" data-reveal-img style="--reveal-delay:350ms">
+            <img src="assets/images/about/barista-milk.jpg" alt="Steamed milk being poured into a white café cup" loading="lazy" data-parallax="0.07" width="1200" height="1800">
+          </figure>
+          <div class="story__stamp" data-reveal="zoom"><span>Since</span><strong>2016</strong></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats" data-reveal-stagger>
+          <div class="stats__item" data-reveal><dt>Metres above sea level</dt><dd><span data-count="2184">2184</span></dd></div>
+          <div class="stats__item" data-reveal><dt>Single-origin beans</dt><dd><span data-count="8">8</span></dd></div>
+          <div class="stats__item" data-reveal><dt>Croissants baked daily</dt><dd><span data-count="120">120</span></dd></div>
+          <div class="stats__item" data-reveal><dt>Window seats</dt><dd><span data-count="24">24</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head section-head--light section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num">(03)</span><span data-i18n="experience.eyebrow">Experience</span></p>
+            <h2 class="display" id="experience-title" data-split data-i18n="experience.title">Windows made <em>for mountains.</em></h2>
+          </div>
+          <p class="section-head__lead" data-reveal data-i18n="experience.lead">Fourteen metres of glass, larch-wood tables and a fireplace that crackles all winter. Sit down, take a breath — the view will do the rest.</p>
+        </header>
+
+        <div class="collage">
+          <figure class="collage__item collage__item--a reveal-img" data-reveal-img>
+            <img src="assets/images/interior/panoramic-window.jpg" alt="Wooden interior with panoramic windows overlooking snowy mountains" loading="lazy" data-parallax="0.1" width="1800" height="1200">
+            <figcaption><span>N°1</span> The panorama room</figcaption>
+          </figure>
+          <figure class="collage__item collage__item--b reveal-img" data-reveal-img style="--reveal-delay:150ms">
+            <img src="assets/images/interior/fireside-lounge.jpg" alt="A fireplace lounge with large windows and mountain views" loading="lazy" data-parallax="0.12" width="1600" height="1067">
+            <figcaption><span>N°2</span> The fireside lounge</figcaption>
+          </figure>
+          <blockquote class="collage__quote" data-reveal>
+            <p>Every table has a window.<br><em>Every window has a mountain.</em></p>
+          </blockquote>
+          <figure class="collage__item collage__item--c reveal-img" data-reveal-img>
+            <img src="assets/images/interior/coffee-blanket.jpg" alt="A warm cup of coffee resting on a blue knitted wool blanket" loading="lazy" data-parallax="0.08" width="1000" height="1500">
+            <figcaption><span>N°3</span> Wool &amp; warmth</figcaption>
+          </figure>
+          <figure class="collage__item collage__item--d reveal-img" data-reveal-img style="--reveal-delay:120ms">
+            <img src="assets/images/interior/telescope-window.jpg" alt="A telescope by a tall window facing snow-covered mountains" loading="lazy" data-parallax="0.1" width="1600" height="1067">
+            <figcaption><span>N°4</span> Peak-spotting corner</figcaption>
+          </figure>
+          <figure class="collage__item collage__item--e reveal-img" data-reveal-img style="--reveal-delay:240ms">
+            <img src="assets/images/interior/cabin-view.jpg" alt="A cosy timber lounge with a window looking out on the snow" loading="lazy" data-parallax="0.09" width="1200" height="1600">
+            <figcaption><span>N°5</span> The reading nook</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="band__media px-frame"><img src="assets/images/mountains/lake-graubunden.jpg" alt="A dark alpine lake reflecting snowy mountains" loading="lazy" data-parallax="0.16" width="1800" height="1200"></div>
+        <div class="band__shade" aria-hidden="true"></div>
+        <div class="container band__content">
+          <p class="band__title display" data-reveal>Slow mornings, <em>long afternoons.</em></p>
+          <ul class="band__list" data-reveal-stagger>
+            <li data-reveal><strong>Wood &amp; stone</strong><span>Larch, granite and hand-glazed ceramics from the valley.</span></li>
+            <li data-reveal><strong>Wool &amp; fire</strong><span>Blankets on every bench and a hearth for the cold days.</span></li>
+            <li data-reveal><strong>Quiet by design</strong><span>No loud music, no rush — only the sound of the espresso machine.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container day">
+        <header class="day__head">
+          <h3 class="day__title display display--sm" data-split>A day at <em>Firn</em></h3>
+          <p data-reveal>Hover, tap or focus a moment to explore.</p>
+        </header>
+        <div class="day__panels" id="day-panels" data-reveal>
+          <article class="day-panel is-active" tabindex="0" aria-label="Morning light, 07:30">
+            <img src="assets/images/mountains/alphubel-sunrise.jpg" alt="Snowy peak lit by early morning light" loading="lazy" width="1800" height="1200">
+            <div class="day-panel__body"><span class="day-panel__time">07:30</span><h4>Morning light</h4><p>First croissants out of the oven, first light on the ridge.</p></div>
+          </article>
+          <article class="day-panel" tabindex="0" aria-label="Slow brunch, 11:00">
+            <img src="assets/images/mountains/range-forest.jpg" alt="Alpine forest and snowy ridge under cloudy sky" loading="lazy" width="1800" height="1200">
+            <div class="day-panel__body"><span class="day-panel__time">11:00</span><h4>Slow brunch</h4><p>Eggs, rye bread, mountain cheese — and a second flat white.</p></div>
+          </article>
+          <article class="day-panel" tabindex="0" aria-label="Alpenglow, 16:30">
+            <img src="assets/images/mountains/peaks-sunset.jpg" alt="Mountain ridge glowing pink at sunset" loading="lazy" width="1800" height="1200">
+            <div class="day-panel__body"><span class="day-panel__time">16:30</span><h4>Alpenglow</h4><p>When the peaks turn rose-gold, the whole room goes quiet.</p></div>
+          </article>
+          <article class="day-panel" tabindex="0" aria-label="By the fire, 18:00">
+            <img src="assets/images/mountains/village-winter.jpg" alt="Snowy village street in the Swiss Alps" loading="lazy" width="1600" height="1067">
+            <div class="day-panel__body"><span class="day-panel__time">18:00</span><h4>By the fire</h4><p>Hot chocolate, apple strudel and a walk back down the valley.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVATION ============ -->
+    <section class="section reservation" id="reservation" aria-labelledby="reservation-title">
+      <div class="container reservation__grid">
+        <div class="reservation__intro">
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">(04)</span><span data-i18n="reservation.eyebrow">Reservation</span></p>
+          <h2 class="display" id="reservation-title" data-split data-i18n="reservation.title">Save a seat <em>by the window.</em></h2>
+          <p class="section-head__lead" data-reveal data-i18n="reservation.lead">Tell us when you’re coming and we’ll keep the best view for you. Window tables are popular on sunny weekends.</p>
+          <figure class="reservation__img reveal-img" data-reveal-img>
+            <img src="assets/images/mountains/riffelsee.jpg" alt="Snowy peak reflected in a calm alpine lake" loading="lazy" data-parallax="0.1" width="1600" height="1067">
+          </figure>
+        </div>
+
+        <div class="reservation__panel" data-reveal>
+          <form class="res-form" id="reservation-form" novalidate>
+            <div class="res-form__row">
+              <div class="field">
+                <label for="res-name" data-i18n="form.name">Name</label>
+                <input id="res-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="err-name">
+                <p class="field__error" id="err-name" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="res-email" data-i18n="form.email">Email</label>
+                <input id="res-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+                <p class="field__error" id="err-email" role="alert"></p>
+              </div>
+            </div>
+            <div class="res-form__row">
+              <div class="field">
+                <label for="res-phone" data-i18n="form.phone">Phone</label>
+                <input id="res-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-phone">
+                <p class="field__error" id="err-phone" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="res-guests" data-i18n="form.guests">Number of guests</label>
+                <select id="res-guests" name="guests" required aria-describedby="err-guests"></select>
+                <p class="field__error" id="err-guests" role="alert"></p>
+              </div>
+            </div>
+            <div class="res-form__row">
+              <div class="field">
+                <label for="res-date" data-i18n="form.date">Date</label>
+                <input id="res-date" name="date" type="date" required aria-describedby="err-date">
+                <p class="field__error" id="err-date" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="res-time" data-i18n="form.time">Time</label>
+                <select id="res-time" name="time" required aria-describedby="err-time"></select>
+                <p class="field__error" id="err-time" role="alert"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="res-note"><span data-i18n="form.note">Additional note</span> <small>(optional)</small></label>
+              <textarea id="res-note" name="note" rows="3" maxlength="300" placeholder="Window seat, birthday, allergies…"></textarea>
+            </div>
+            <button type="submit" class="btn btn--solid btn--block"><span data-i18n="form.submit">Request a table</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="res-form__demo">Demonstration form — nothing is sent or stored, and no real booking is made.</p>
+          </form>
+
+          <div class="res-confirm" id="reservation-confirm" hidden tabindex="-1">
+            <svg class="res-confirm__check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+            <p class="eyebrow eyebrow--center">Demo confirmation</p>
+            <h3 class="res-confirm__title display display--sm">Thank you, <em id="confirm-name">friend</em>.</h3>
+            <p class="res-confirm__text">This is how your confirmation would look. Your table for <strong id="confirm-guests"></strong> on <strong id="confirm-date"></strong> at <strong id="confirm-time"></strong> is <em>not</em> actually reserved — this website is a design demo.</p>
+            <ul class="res-confirm__list" id="confirm-list"></ul>
+            <button type="button" class="btn btn--outline" id="reservation-reset"><span>Make another request</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCATION ============ -->
+    <section class="section location" id="location" aria-labelledby="location-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num">(05)</span><span data-i18n="location.eyebrow">Location</span></p>
+            <h2 class="display" id="location-title" data-split data-i18n="location.title">Find us <em>up high.</em></h2>
+          </div>
+          <p class="section-head__lead" data-reveal data-i18n="location.lead">Ten minutes on foot from the Alp Languard chairlift, with a long view over the Engadin valley. Demo location — Firn is a fictional café.</p>
+        </header>
+
+        <div class="location__grid">
+          <div class="location__info" data-reveal-stagger>
+            <div class="info-card" data-reveal>
+              <h3><svg aria-hidden="true"><use href="#i-pin"/></svg> Region &amp; address</h3>
+              <p class="info-card__big">Engadin · Graubünden</p>
+              <p>Via Alpina 12, 7504 Pontresina<br>Switzerland <span class="muted">(demo address)</span></p>
+            </div>
+
+            <div class="info-card" data-reveal>
+              <h3><svg aria-hidden="true"><use href="#i-clock"/></svg> Opening hours <span class="open-status" id="open-status"></span></h3>
+              <table class="hours" id="hours-table">
+                <tbody>
+                  <tr data-days="1,2,3,4,5"><th scope="row">Monday – Friday</th><td>07:30 – 18:00</td></tr>
+                  <tr data-days="6,0"><th scope="row">Saturday – Sunday</th><td>07:00 – 19:00</td></tr>
+                </tbody>
+              </table>
+              <p class="muted small">Kitchen closes 30 minutes before closing. Winter &amp; summer seasons only.</p>
+            </div>
+
+            <div class="info-card" data-reveal>
+              <h3><svg aria-hidden="true"><use href="#i-phone"/></svg> Contact</h3>
+              <ul class="contact-list">
+                <li><a class="link-underline" href="tel:+41810000000">+41 81 000 00 00</a></li>
+                <li><a class="link-underline" href="mailto:hello@firn-cafe.example">hello@firn-cafe.example</a></li>
+              </ul>
+              <ul class="social-list" aria-label="Social networks">
+                <li><a class="link-underline" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
+                <li><a class="link-underline" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
+                <li><a class="link-underline" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="location__map-wrap" data-reveal>
+            <!-- MAP PLACEHOLDER: replace the <div class="map"> below with a Leaflet map or an <iframe> from your map provider. -->
+            <div class="map" role="img" aria-label="Stylised map placeholder showing the café location in the Engadin valley">
+              <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="460" fill="#DCE3E5"/>
+                <g fill="none" stroke="#b9c6ca" stroke-width="1.2">
+                  <path d="M-10 380C80 340 140 360 220 320S380 300 450 250 570 190 620 200"/>
+                  <path d="M-10 350C80 308 150 330 225 290S380 268 452 220 565 160 620 170"/>
+                  <path d="M-10 320C85 278 160 300 232 262S384 238 455 192 560 132 620 140"/>
+                  <path d="M-10 290C90 248 168 270 238 234S388 208 458 164 556 104 620 110"/>
+                  <path d="M-10 260C95 218 176 240 244 206S392 178 462 136 552 76 620 80"/>
+                  <path d="M-10 230C100 188 184 210 250 178S396 148 466 108 548 48 620 50"/>
+                  <path d="M-10 200C105 158 192 180 256 150S400 118 470 80 544 20 620 20"/>
+                </g>
+                <path d="M-10 430C100 420 180 440 300 410S500 380 620 400V470H-10Z" fill="#c8d4d6"/>
+                <path d="M120 440C200 380 260 330 320 280S440 210 500 120" fill="none" stroke="#8A725A" stroke-width="2.200" stroke-dasharray="2 7" stroke-linecap="round"/>
+                <g font-family="DM Sans, sans-serif" font-size="11" letter-spacing="2" fill="#6d7d80">
+                  <text x="40" y="60">PIZ LANGUARD</text>
+                  <text x="400" y="440">VAL BERNINA</text>
+                  <text x="110" y="418">CHAIRLIFT</text>
+                </g>
+              </svg>
+              <div class="map__pin">
+                <span class="map__pulse"></span><span class="map__pulse map__pulse--2"></span>
+                <span class="map__dot"><svg aria-hidden="true"><use href="#i-peak"/></svg></span>
+                <span class="map__label">Firn · 2,184 m</span>
+              </div>
+              <p class="map__note">Map placeholder — embed your map here</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="location__photos">
+          <figure class="reveal-img" data-reveal-img><img src="assets/images/mountains/chalet-matterhorn.jpg" alt="Wooden Swiss chalet with the Matterhorn behind" loading="lazy" data-parallax="0.08" width="1600" height="1067"><figcaption>The trail from the chairlift</figcaption></figure>
+          <figure class="reveal-img" data-reveal-img style="--reveal-delay:150ms"><img src="assets/images/about/swiss-chalet.jpg" alt="Snow-covered mountain hut in the Swiss Alps" loading="lazy" data-parallax="0.1" width="1600" height="1067"><figcaption>Neighbours on the slope</figcaption></figure>
+          <figure class="reveal-img" data-reveal-img style="--reveal-delay:300ms"><img src="assets/images/hero/hero-dawn.jpg" alt="Misty Alpine ridgelines at dawn" loading="lazy" data-parallax="0.09" width="2000" height="1333"><figcaption>Dawn over the valley</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="logo logo--footer" href="#home" aria-label="Firn Alpine Café — back to top">
+            <svg class="logo__mark" viewBox="0 0 32 24" aria-hidden="true"><use href="#i-peak"/></svg>
+            <span class="logo__text"><span class="logo__word">Firn</span><span class="logo__sub">Alpine Café</span></span>
+          </a>
+          <p>A small timber café at 2,184 metres. Specialty coffee, fresh pastries and a view that stays with you.</p>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Footer navigation">
+          <h3>Explore</h3>
+          <ul>
+            <li><a class="link-underline" href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a class="link-underline" href="#menu" data-i18n="nav.menu">Menu</a></li>
+            <li><a class="link-underline" href="#story" data-i18n="nav.story">Our Story</a></li>
+            <li><a class="link-underline" href="#experience" data-i18n="nav.experience">Experience</a></li>
+            <li><a class="link-underline" href="#reservation" data-i18n="nav.reservation">Reservation</a></li>
+            <li><a class="link-underline" href="#location" data-i18n="nav.location">Location</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li>Via Alpina 12<br>7504 Pontresina (demo)</li>
+            <li><a class="link-underline" href="tel:+41810000000">+41 81 000 00 00</a></li>
+            <li><a class="link-underline" href="mailto:hello@firn-cafe.example">hello@firn-cafe.example</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3>Hours</h3>
+          <ul>
+            <li>Mon – Fri<br><span class="muted">07:30 – 18:00</span></li>
+            <li>Sat – Sun<br><span class="muted">07:00 – 19:00</span></li>
+          </ul>
+          <h3 class="site-footer__social-title">Follow</h3>
+          <ul class="site-footer__social">
+            <li><a class="link-underline" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a class="link-underline" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a class="link-underline" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="site-footer__giant" aria-hidden="true">Firn</p>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="year">2025</span> Firn Alpine Café. A fictional demo project — all details are made up.</p>
+        <p>Photography via <a class="link-underline" href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></p>
+        <button type="button" class="to-top" id="to-top">Back to top <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ PRODUCT DIALOG ============ -->
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="pd-title">
+    <button type="button" class="product-dialog__close icon-btn" id="pd-close" aria-label="Close details"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="product-dialog__layout" id="pd-content"></div>
+  </dialog>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
+    <header class="cart__head">
+      <h2 class="cart__title" id="cart-title"><span data-i18n="cart.title">Your order</span> <span class="cart__badge" id="cart-badge">0</span></h2>
+      <button type="button" class="icon-btn" id="cart-close" aria-label="Close cart"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="cart__body" id="cart-body"></div>
+    <footer class="cart__foot" id="cart-foot">
+      <div class="cart__total"><span data-i18n="cart.total">Total</span><strong id="cart-total">CHF 0.00</strong></div>
+      <p class="cart__hint" data-i18n="cart.hint">Pay at the café · prices include VAT</p>
+      <button type="button" class="btn btn--solid btn--block" id="cart-checkout"><span data-i18n="cart.checkout">Checkout (demo)</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="cart__clear" id="cart-clear" data-i18n="cart.clear">Clear cart</button>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="position:fixed;bottom:0;left:0;right:0;padding:12px;background:#29352F;color:#F5F1E9;text-align:center;z-index:99">Please enable JavaScript to browse the menu and use the cart.</p></noscript>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

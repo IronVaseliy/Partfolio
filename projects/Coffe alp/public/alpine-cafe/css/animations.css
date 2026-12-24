@@ -1,0 +1,188 @@
+/* ==========================================================================
+   FIRN — animations
+   Hidden "before" states only apply when JavaScript is running (.js on <html>),
+   so the site stays fully readable without JS.
+   ========================================================================== */
+
+/* ---------- Keyframes ---------- */
+@keyframes marquee      { to { transform: translateX(-50%); } }
+@keyframes spin         { to { transform: rotate(360deg); } }
+@keyframes preload-bar  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes preload-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes scroll-line  { 0% { transform: scaleY(0); transform-origin: 50% 0; } 45% { transform: scaleY(1); transform-origin: 50% 0; } 55% { transform: scaleY(1); transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+@keyframes card-in      { from { opacity: 0; translate: 0 38px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes item-in      { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+@keyframes bump         { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 65% { transform: scale(.92); } 100% { transform: scale(1); } }
+@keyframes pulse        { 0% { transform: scale(1); opacity: .35; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes dialog-in    { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes dialog-out   { to { opacity: 0; transform: translateY(24px) scale(.98); } }
+@keyframes fade-in      { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out     { to { opacity: 0; } }
+@keyframes draw         { to { stroke-dashoffset: 0; } }
+@keyframes pop          { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes float        { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* ---------- Preloader ---------- */
+html:not(.js) .preloader { display: none; }
+body.is-loading { overflow: hidden; }
+.preloader { transition: transform 1.1s var(--ease-in-out), opacity .4s 1s; will-change: transform; }
+.preloader__mark, .preloader__word { animation: preload-rise .9s var(--ease-out) both; }
+.preloader__word { animation-delay: .12s; }
+.preloader__bar { animation: preload-rise .9s .25s var(--ease-out) both; }
+.preloader__bar i { animation: preload-bar 1.1s .3s var(--ease-in-out) both; }
+body.is-loaded .preloader { transform: translateY(-101%); opacity: 0; pointer-events: none; }
+body.is-loaded .preloader__inner { opacity: 0; transition: opacity .4s; }
+
+/* ---------- Split-word headings ---------- */
+.split .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: .12em .06em .22em;
+  margin: -.12em -.06em -.22em;
+}
+.split .word__inner { display: inline-block; }
+
+.js .split .word__inner {
+  transform: translateY(118%) rotate(3deg);
+  transform-origin: 0 100%;
+  transition: transform 1.25s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+.js .split.is-visible .word__inner { transform: none; }
+
+/* ---------- Hero intro sequence ---------- */
+.js .hero__media { opacity: 0; transition: opacity 1.6s var(--ease-soft); }
+.js .hero__media img { transform: scale(1.22); }
+.hero.is-ready .hero__media { opacity: 1; }
+.hero.is-ready .hero__media img { transform: scale(1.02); transition: transform 4.2s var(--ease-out); }
+
+.js .hero__title .word__inner { transition-duration: 1.4s; transition-delay: calc(.35s + var(--i, 0) * 95ms); }
+
+.js .hero__eyebrow,
+.js .hero__lead,
+.js .hero__actions,
+.js .hero__card,
+.js .hero__badge,
+.js .hero__scroll { opacity: 0; transform: translateY(26px); transition: opacity 1.1s var(--ease-out), transform 1.3s var(--ease-out); }
+.js .hero__scroll { transform: translate(-50%, 20px); }
+.js .hero__eyebrow.is-visible { transition-delay: .15s; }
+.js .hero__lead.is-visible { transition-delay: 1.05s; }
+.js .hero__actions.is-visible { transition-delay: 1.25s; }
+.js .hero__card.is-visible { transition-delay: 1.5s; }
+.js .hero__badge.is-visible { transition-delay: 1.65s; }
+.js .hero__scroll.is-visible { transition-delay: 1.9s; }
+.js .hero__eyebrow.is-visible,
+.js .hero__lead.is-visible,
+.js .hero__actions.is-visible,
+.js .hero__card.is-visible,
+.js .hero__badge.is-visible { opacity: 1; transform: none; }
+.js .hero__scroll.is-visible { opacity: .8; transform: translateX(-50%); }
+
+.hero__eyebrow .eyebrow__line { transform-origin: 0 50%; transition: transform 1.2s .3s var(--ease-out); }
+.js .hero__eyebrow:not(.is-visible) .eyebrow__line { transform: scaleX(0); }
+
+.hero__badge-ring { animation: spin 32s linear infinite; }
+.hero__card { animation: float 7s ease-in-out infinite; }
+.hero__scroll i { animation: scroll-line 2.4s var(--ease-in-out) infinite; }
+
+/* ---------- Generic scroll reveals ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0);
+  transition: opacity 1.1s var(--ease-out), transform 1.4s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="left"]  { transform: translate3d(-60px, 0, 0); }
+.js [data-reveal="right"] { transform: translate3d(60px, 0, 0); }
+.js [data-reveal="zoom"]  { transform: scale(.55) rotate(-12deg); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* image "curtain" reveal */
+.js .reveal-img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.6s var(--ease-in-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal-img img {
+  scale: 1.3;
+  transition: scale 2.2s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal-img.is-visible { clip-path: inset(-14px); } /* negative inset keeps the ring-shadow of round photos visible */
+.js .reveal-img.is-visible img { scale: 1; }
+.js .reveal-img figcaption { opacity: 0; transition: opacity 1s 1.2s; }
+.js .reveal-img.is-visible figcaption { opacity: 1; }
+
+/* ---------- Marquee ---------- */
+.marquee__track { gap: 0; animation: marquee 42s linear infinite; }
+.marquee__track > * { margin-right: 2.2rem; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+/* ---------- Catalog ---------- */
+.product-grid { transition: opacity .24s var(--ease-soft), transform .24s var(--ease-soft); }
+.product-grid.is-switching { opacity: 0; transform: translateY(14px); }
+
+.js .product-card { opacity: 0; }
+.product-card.is-in { animation: card-in 1.1s var(--ease-out) both; }
+
+.js .section-head .eyebrow,
+.js .catalog-controls { will-change: opacity, transform; }
+
+/* ---------- Cart & header micro-interactions ---------- */
+.is-bump { animation: bump .6s var(--ease-out); }
+.cart-item.is-new { animation: item-in .6s var(--ease-out) both; }
+
+/* ---------- Dialog ---------- */
+.product-dialog[open] { animation: dialog-in .6s var(--ease-out) both; }
+.product-dialog[open]::backdrop { animation: fade-in .5s var(--ease-soft) both; }
+.product-dialog.is-closing { animation: dialog-out .28s var(--ease-soft) both; }
+.product-dialog.is-closing::backdrop { animation: fade-out .28s var(--ease-soft) both; }
+
+/* ---------- Reservation confirmation ---------- */
+.res-confirm.is-shown > * { animation: card-in .9s var(--ease-out) both; }
+.res-confirm.is-shown > *:nth-child(2) { animation-delay: .15s; }
+.res-confirm.is-shown > *:nth-child(3) { animation-delay: .25s; }
+.res-confirm.is-shown > *:nth-child(4) { animation-delay: .35s; }
+.res-confirm.is-shown > *:nth-child(5) { animation-delay: .45s; }
+.res-confirm.is-shown > *:nth-child(6) { animation-delay: .55s; }
+.res-confirm__check circle { stroke-dasharray: 190; stroke-dashoffset: 190; }
+.res-confirm__check path { stroke-dasharray: 50; stroke-dashoffset: 50; }
+.res-confirm.is-shown .res-confirm__check circle { animation: draw 1s var(--ease-in-out) forwards; }
+.res-confirm.is-shown .res-confirm__check path { animation: draw .6s .7s var(--ease-in-out) forwards; }
+
+/* ---------- Map ---------- */
+.map__pulse { animation: pulse 2.8s var(--ease-out) infinite; }
+.map__pulse--2 { animation-delay: 1.4s; }
+
+/* ---------- Experience: gentle image drift on hover ---------- */
+.collage__item img, .location__photos img { transition: scale 2.2s var(--ease-out), filter .8s; }
+.collage__item:hover img, .location__photos figure:hover img { filter: saturate(1.08); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .marquee__track { animation: none; }
+  .hero__badge-ring, .hero__card, .hero__scroll i, .map__pulse { animation: none; }
+
+  .js [data-reveal], .js .split .word__inner, .js .hero__eyebrow, .js .hero__lead, .js .hero__actions,
+  .js .hero__card, .js .hero__badge, .js .product-card { opacity: 1; transform: none; }
+  .js .hero__scroll { opacity: .8; transform: translateX(-50%); }
+  .js .hero__media { opacity: 1; }
+  .js .hero__media img, .hero.is-ready .hero__media img { transform: none; }
+  .js .reveal-img { clip-path: none; }
+  .js .reveal-img img { scale: 1; }
+  .js .reveal-img figcaption { opacity: 1; }
+
+  /* no parallax → images fill their frames exactly */
+  .reveal-img img, .band__media img { top: 0; height: 100%; }
+}
